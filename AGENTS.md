@@ -17,6 +17,7 @@ Already here on purpose (public or low risk): private LAN addresses (`172.16.x.x
 | Path | Purpose | Applies to |
 |------|---------|------------|
 | `rules/*.md` | Global rules, loaded into every agent session on every machine. Keep each file to one narrow topic and keep them short: they cost context in every session. | all machines |
+| `skills/docker-hosts/` | Skill for the Docker and Podman LXCs (2028 / 2029): how to reach them, ports, data layout, Caddy paths. Machine setup, so it lives here, not in `derek-agent-skills`. | all machines |
 | `machines/<profile>.md` | Facts that differ per machine; installed as `rules/99-machine.md`. Anything specific to one machine goes here and nowhere else. | one profile each |
 | `snapshots/` | Local fallback snapshots for Home and Oracle Proxmox machine manifests (`SKILLS.md` and machine sheets). | all machines |
 | `repos/` | Gitignored symlinks to local clones of the two PVE repos, made by `scripts/link-pve-repos.sh`. Never commit it; never edit the repos through it for kit changes. | this machine |
@@ -28,7 +29,7 @@ Already here on purpose (public or low risk): private LAN addresses (`172.16.x.x
 
 > **Proxmox Infrastructure Tiers:** Agents looking up cluster machines/ports must follow the 3 tiers (A: GitHub live private repo via `gh`/login -> B: Public HTTP endpoint -> C: Local snapshot in `snapshots/`). See `rules/proxmox-infrastructure.md`.
 
-> **Reusable Skills:** Reusable engineering skills (Android/KMP, worktree-workflow, release-cicd, markdown-converter, docker-hosts, state-droid-remote-device, etc.) live in [hereisderek/derek-agent-skills](https://github.com/hereisderek/derek-agent-skills). This repository exclusively manages machine-specific facts, global rules, and Proxmox infrastructure manifests.
+> **Scope split:** this repo holds facts about Derek's machines and servers (machine notes, Proxmox manifests, the `docker-hosts` skill) and the global always-loaded rules. Reusable, machine-independent skills and general agent behaviour (Android/KMP, worktree-workflow, release-cicd, markdown-converter, multi-agent orchestration including idle-agent cleanup, state-droid-remote-device) live in [hereisderek/derek-agent-skills](https://github.com/hereisderek/derek-agent-skills). `agent-kit` is retired; do not recreate it.
 
 ## Rules for changing it
 

@@ -10,6 +10,7 @@ Derek's machine profiles, global rules, and Proxmox infrastructure manifests, sh
 ## Layout
 
 - `rules/*.md`: Global behavioral and governance rules enforced across all agent sessions.
+- `skills/docker-hosts/`: run Docker/Podman workloads on Derek's container LXCs (`docker-lxc` 2028, `podman-lxc` 2029). It lives here because it records how his machines are set up. Load it when a task needs docker and the machine has none.
 - `machines/<profile>.md`: Machine-specific facts (Mac, Agent LXC, generic environment).
 - `snapshots/`: Local fallback snapshots of Proxmox infrastructure manifests and container profiles.
   - `snapshots/home-proxmox/`: Mirrored from `hereisderek/proxmox-services` (`docs/infra`).
@@ -72,4 +73,4 @@ This script:
 3. Falls back to public HTTP endpoints if unauthenticated.
 4. Updates `snapshots/home-proxmox/` and `snapshots/oracle-proxmox/`.
 
-> **Reusable Skills:** Reusable engineering skills (Android/KMP, worktree-workflow, release-cicd, markdown-converter, docker-hosts, StageDroid device testing, and orchestration) live in [hereisderek/derek-agent-skills](https://github.com/hereisderek/derek-agent-skills).
+> **Reusable Skills:** Reusable engineering skills (Android/KMP, worktree-workflow, release-cicd, markdown-converter, StageDroid device testing, and orchestration) live in [hereisderek/derek-agent-skills](https://github.com/hereisderek/derek-agent-skills).

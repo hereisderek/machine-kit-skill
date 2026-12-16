@@ -4,12 +4,13 @@ Derek's machine profiles, global rules, and Proxmox infrastructure manifests, sh
 
 > **This repository is public.** Never commit passwords, tokens, API keys, private keys, personal data, or public IP addresses. A pre-commit hook (enabled by `install.sh`) blocks obvious secrets and warns about emails and public IPs. What is here on purpose: private LAN IPs (`172.16.x.x`), LXC IDs and hostnames, Derek's public domains, his GitHub username, ssh key *file names*. Anything that must stay private goes in the private `proxmox-services` or `oracle-proxmox` repos or on the machine itself.
 
-> **Companion repo.** All reusable engineering skills (Android/KMP, worktree-workflow, release-cicd, markdown-converter, docker-hosts, StageDroid device testing, and orchestration) live in [hereisderek/derek-agent-skills](https://github.com/hereisderek/derek-agent-skills). This repository (`machine-kit-skill`) strictly holds machine-specific profiles, global agent rules, and infrastructure snapshot manifests.
+> **Companion repo.** Reusable, machine-independent skills and general agent behaviour (Android/KMP, worktree-workflow, release-cicd, markdown-converter, multi-agent orchestration, StageDroid) live in [hereisderek/derek-agent-skills](https://github.com/hereisderek/derek-agent-skills). This repo holds machine facts, Proxmox manifests, global rules and the `docker-hosts` skill. `agent-kit` is retired.
 
 ## Layout
 
 ```
 rules/*.md                  global rules, loaded every session, identical on every machine
+skills/docker-hosts/        skill: Docker/Podman LXCs 2028/2029 (machine setup)
 machines/<profile>.md       facts that differ per machine; installed as rules/99-machine.md
 snapshots/                  local fallback snapshots of Proxmox infrastructure manifests
   home-proxmox/             mirrored from hereisderek/proxmox-services (docs/infra)
